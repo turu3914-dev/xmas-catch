@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ゲームのQRポスター</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+/* 会場掲示用ポスター2枚（A4縦で1枚ずつ印刷される）。ゲームと同じ筐体の配色 */
+:root{--pine:#0f3b2e;--deep:#062a22;--red:#d42a2a;--snow:#fffaf0;--gold:#f4c542}
+*{box-sizing:border-box}
+body{margin:0;background:#03170f;font:16px/1.5 "DotGothic16",monospace;color:var(--snow);display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 12px}
+.poster{width:min(100%,560px);aspect-ratio:210/297;background:var(--deep);border:8px solid var(--snow);box-shadow:0 0 0 8px var(--red);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6% 7%;text-align:center;container-type:inline-size}
+.top{font-size:3.3cqw;color:var(--sub,#cfe0d8)}
+h1{font-weight:400;margin:0;line-height:1.1;font-size:9cqw;white-space:nowrap;color:var(--red);text-shadow:4px 4px 0 #000}
+h1 span{display:block;color:var(--snow);font-size:.55em}
+.qrbox{background:#fff;padding:14px;border:6px solid var(--gold);width:62%}
+.qrbox canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.scan{font-size:4.6cqw;color:var(--gold);margin:0}
+ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;font-size:2.8cqw}
+ol li{border:2px solid var(--pine);padding:6px 4px;line-height:1.3}
+ol b{display:block;color:var(--gold);font-weight:400;font-size:1.3em}
+.url{font-size:2.4cqw;color:#9fd8b8;word-break:break-all;margin:0}
+.foot{font-size:2.4cqw;color:#8fb8a5;margin:0}
+.tools{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.sled{box-shadow:0 0 0 8px var(--gold)}
+.sled h1{color:var(--gold)}
+.sled .qrbox{border-color:var(--red)}
+.tools a{color:var(--snow);background:var(--red);padding:12px 18px;text-decoration:none;min-height:44px}
+@media print{body{background:#fff;padding:0;display:block}.tools{display:none}.poster{width:100%;border-width:6px;box-shadow:none;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.poster:last-of-type{break-after:auto;page-break-after:auto}@page{size:A4;margin:10mm}}
+</style>
+</head>
+<body>
+<div class="poster">
+  <p class="top">クリスマスマーケット in 食堂　12.16 – 12.23</p>
+  <h1><span>サンタの</span>プレゼントキャッチ</h1>
+  <div class="qrbox"><canvas id="qrCatch" aria-label="プレゼントキャッチのQRコード"></canvas></div>
+  <p class="scan">スマホで読みこんで、30秒勝負！</p>
+  <ol>
+    <li><b>1</b>QRを読む</li>
+    <li><b>2</b>なまえを入れる</li>
+    <li><b>3</b>結果を<br>スタッフに見せる</li>
+  </ol>
+  <p class="url" id="urlCatch"></p>
+  <p class="foot">長崎県立大学 生協組織部（食堂部）1年企画<br>今日のランキング1位は誰だ？</p>
+</div>
+<div class="tools"><a id="dlCatch" download="xmas-catch-qr.png" href="#">プレゼントキャッチのQRだけを画像で保存</a></div>
+
+<div class="poster sled">
+  <p class="top">クリスマスマーケット in 食堂　12.16 – 12.23</p>
+  <h1><span>サンタの</span>ソリジャンプ</h1>
+  <div class="qrbox"><canvas id="qrSled" aria-label="ソリジャンプのQRコード"></canvas></div>
+  <p class="scan">タップでジャンプ！60秒にげきれ！</p>
+  <ol>
+    <li><b>1</b>QRを読む</li>
+    <li><b>2</b>なまえを入れる</li>
+    <li><b>3</b>ランキング<br>上位をねらえ</li>
+  </ol>
+  <p class="url" id="urlSled"></p>
+  <p class="foot">長崎県立大学 生協組織部（食堂部）1年企画<br>ぶつかったらゲームオーバー。何点までいける？</p>
+</div>
+<div class="tools">
+  <a id="dlSled" download="xmas-sled-qr.png" href="#">ソリジャンプのQRだけを画像で保存</a>
+  <a href="#" onclick="print();return false">2枚とも印刷する（A4）</a>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/* QRコードを描く。URLを変えるときはここの2行だけ直す */
+const GAMES=[
+  {url:'https://turu3914-dev.github.io/xmas-catch/',          qr:'qrCatch', text:'urlCatch', dl:'dlCatch'},
+  {url:'https://turu3914-dev.github.io/xmas-catch/sled.html', qr:'qrSled',  text:'urlSled',  dl:'dlSled'}
+];
+for(const g of GAMES){
+  document.getElementById(g.text).textContent=g.url;
+  const qr=qrcode(0,'M');qr.addData(g.url);qr.make();
+  const n=qr.getModuleCount(),q=4,cell=12,size=(n+q*2)*cell,c=document.getElementById(g.qr);
+  c.width=c.height=size;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,size,size);x.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))x.fillRect((k+q)*cell,(r+q)*cell,cell,cell);
+  document.getElementById(g.dl).href=c.toDataURL('image/png');
+}
+</script>
+</body>
+</html>
