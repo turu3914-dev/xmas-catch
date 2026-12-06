@@ -172,7 +172,7 @@ canvas{image-rendering:pixelated}
 /* ===== 設定：ここを書き換えれば得点の基準・ランク名・合言葉・文言を変えられます ===== */
 const CFG={
   TIME:30,
-  API:'',   /* ← Google Apps Script のウェブアプリURL（https://script.google.com/macros/s/…/exec）。空ならこの端末の中だけのランキング */
+  API:'https://script.google.com/macros/s/AKfycbxIMJbYC4NLFrHKsX9kE5MYFbq2BcECwr_b5JgkTf8JypdoZwb2oL_Ll9bRaGmlFPntMQ/exec',   /* ← Google Apps Script のウェブアプリURL（https://script.google.com/macros/s/…/exec）。空ならこの端末の中だけのランキング */
   RANKS:[
     {min:500,tier:'S',name:'伝説のサンタ',note:'食堂じゅうに配れるね。おみごと！',col:'#f4c542'},
     {min:300,tier:'A',name:'ベテランサンタ',note:'ソリさばき、もう一人前。',col:'#ff8a80'},
