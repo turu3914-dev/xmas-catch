@@ -71,7 +71,6 @@ canvas{image-rendering:pixelated}
 .rname small{display:block;font-size:13px;color:var(--sub)}
 .pos{color:var(--gold);font-size:17px;margin:6px 0}
 .staff{display:flex;align-items:center;gap:10px;border:2px dashed var(--gold);padding:8px 10px;font-size:14px;margin:8px 0 4px;text-align:left}
-.staff canvas{width:84px;height:56px;flex:none;background:#03201a}
 .staff b{display:block;font-weight:400;font-size:16px;color:var(--gold)}
 .note{font-size:13px;color:#9fd8b8;margin-top:10px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;margin:10px 0}
@@ -146,7 +145,7 @@ canvas{image-rendering:pixelated}
         <div class="rank"><div class="tier" id="rTier">S</div><div class="rname" id="rName"></div></div>
         <p class="tip" id="rNote"></p>
         <p class="pos" id="rPos" aria-live="polite"></p>
-        <div class="staff"><canvas id="rSanta" width="30" height="20"></canvas><div>この画面をスタッフに見せてね<b id="rTime"></b><span id="rWord"></span></div></div>
+        <div class="staff"><div>ランキングは翌営業日の朝11時に<br>食堂の掲示板で発表！<b>毎日18:00までのスコアが対象</b></div></div>
         <div class="btns">
           <button class="btn" id="again" type="button">もう一度<small>RETRY</small></button>
           <button class="btn sub" id="toBoard2" type="button">ランキング</button>
@@ -169,7 +168,7 @@ canvas{image-rendering:pixelated}
 </div>
 <script>
 {
-/* ===== 設定：ここを書き換えれば得点の基準・ランク名・合言葉・文言を変えられます ===== */
+/* ===== 設定：ここを書き換えれば得点の基準・ランク名・文言を変えられます ===== */
 const CFG={
   TIME:30,
   API:'https://script.google.com/macros/s/AKfycbxIMJbYC4NLFrHKsX9kE5MYFbq2BcECwr_b5JgkTf8JypdoZwb2oL_Ll9bRaGmlFPntMQ/exec',   /* ← Google Apps Script のウェブアプリURL（https://script.google.com/macros/s/…/exec）。空ならこの端末の中だけのランキング */
@@ -179,7 +178,6 @@ const CFG={
     {min:150,tier:'B',name:'見習いサンタ',note:'あと少しでベテランだ！',col:'#8fd3ff'},
     {min:0,tier:'C',name:'迷子のトナカイ',note:'大丈夫、2回目はうまくいく。',col:'#9fd8b8'}
   ],
-  WORDS:{'12/16':'ゆきだるま','12/17':'トナカイ','12/18':'くつした','12/21':'ジングルベル','12/22':'リース','12/23':'ツリー'},
   TAG:'#県大生協クリスマス',
   MSG:'食堂の2階もぜひのぞいてみてね'
 };
@@ -213,7 +211,7 @@ const SPR={santa:mk(ROWS.santa,PAL),candy:mk(ROWS.candy,PAL),star:mk(ROWS.star,P
 const FONT={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001010010010',8:'111101111101111',9:'111101111001111','+':'000010111010000','-':'000000111000000',x:'000101010101000',C:'111100100100111',O:'111101101101111',M:'101111111101101',B:'110101110101110',G:'111100101101111','!':'010010010000010',' ':'000000000000000'};
 
 const $=id=>document.getElementById(id);
-const stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d'),mini=$('rSanta').getContext('2d');
+const stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let LW=0,LH=0,PX=3,SC=3,ac=null,muted=true,drag=null,last=0,hintT=0,result='',player=store.get('xmasCatchName')||'',tab='today',backTo='title',BOARD=null,mine=null;
@@ -357,11 +355,6 @@ function draw(){
   if(G.go>0)ptxt('GO!',LW/2,LH*.42,sc,'#fffaf0');
   if(G.flash>0){c.fillStyle='rgba(212,42,42,'+(G.flash*.35)+')';c.fillRect(-4,-4,LW+8,LH+8)}
   c.restore();
-  if(G.state==='over'){
-    mini.fillStyle='#03201a';mini.fillRect(0,0,30,20);mini.fillStyle='#fffaf0';
-    for(let i=0;i<6;i++)mini.fillRect((i*7+Math.floor(G.t*8))%30,(i*5+Math.floor(G.t*6))%14,1,1);
-    const s=SPR.santa;mini.drawImage(s,Math.round(15-s.width/2),Math.round(11-s.height/2+Math.sin(G.t*8)));
-  }
 }
 
 function loop(t){
@@ -447,13 +440,11 @@ function start(){
 async function finish(){
   G.state='over';G.items=[];$('hint').hidden=true;drag=null;
   const isNew=G.score>G.best&&G.score>0;G.best=Math.max(G.best,G.score);store.set('xmasCatchBest',G.best);
-  const r=CFG.RANKS.find(x=>G.score>=x.min),d=new Date(),md=`${d.getMonth()+1}/${d.getDate()}`;
+  const r=CFG.RANKS.find(x=>G.score>=x.min);
   $('rWho').textContent=player;$('rScore').textContent=G.score;$('rNew').hidden=!isNew;
   $('rTier').textContent=r.tier;$('rTier').style.color=r.col;
-  $('rName').textContent='';const nm=document.createElement('small');nm.textContent='景品ランク '+r.tier;$('rName').append(nm,r.name);
+  $('rName').textContent='';const nm=document.createElement('small');nm.textContent='ランク '+r.tier;$('rName').append(nm,r.name);
   $('rNote').textContent=r.note;$('hi').textContent=pad(G.best);
-  $('rTime').textContent=`${md} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')} 終了`;
-  $('rWord').textContent=CFG.WORDS[md]?'今日の合言葉：'+CFG.WORDS[md]:'';
   $('tm').textContent='00';$('copy').textContent='結果をコピー';$('rPos').textContent='ランキングに登録中…';
   result=`サンタのプレゼントキャッチで ${G.score}点（${r.name}）！ ${CFG.TAG}`;
   tone('end');show('over');

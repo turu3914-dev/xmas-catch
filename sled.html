@@ -82,7 +82,6 @@ canvas{image-rendering:pixelated}
 .rname small{display:block;font-size:13px;color:var(--sub)}
 .pos{color:var(--gold);font-size:16px;margin:6px 0}
 .staff{display:flex;align-items:center;gap:10px;border:2px dashed var(--gold);padding:8px 10px;font-size:14px;margin:8px 0 4px;text-align:left}
-.staff canvas{width:84px;height:56px;flex:none;background:#03201a}
 .staff b{display:block;font-weight:400;font-size:16px;color:var(--gold)}
 .note{font-size:13px;color:#9fd8b8;margin-top:10px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;margin:10px 0}
@@ -174,6 +173,7 @@ canvas{image-rendering:pixelated}
         <div class="rank"><div class="tier" id="rTier">S</div><div class="rname" id="rName"></div></div>
         <p class="tip" id="rNote"></p>
         <p class="pos" id="rPos" aria-live="polite"></p>
+        <div class="staff"><div>ランキングは翌営業日の朝11時に<br>食堂の掲示板で発表！<b>毎日18:00までのスコアが対象</b></div></div>
         <div class="btns">
           <button class="btn" id="again" type="button">もう一回<small>RETRY</small></button>
           <button class="btn sub" id="toBoard2" type="button">ランキング</button>
@@ -196,7 +196,7 @@ canvas{image-rendering:pixelated}
 </div>
 <script>
 {
-/* ===== 設定：ここを書き換えれば時間・ランクの基準・ランク名・合言葉・文言を変えられます ===== */
+/* ===== 設定：ここを書き換えれば時間・ランクの基準・ランク名・文言を変えられます ===== */
 const CFG={
   TIME:60,
   API:'https://script.google.com/macros/s/AKfycbxIMJbYC4NLFrHKsX9kE5MYFbq2BcECwr_b5JgkTf8JypdoZwb2oL_Ll9bRaGmlFPntMQ/exec',   /* ← Google Apps Script のウェブアプリURL（https://script.google.com/macros/s/…/exec）。index.html と同じURLでOK。空ならこの端末の中だけのランキング */
