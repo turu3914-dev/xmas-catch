@@ -159,7 +159,6 @@ canvas{image-rendering:pixelated}
           <button class="btn" id="go" type="button">スタート<small>START</small></button>
           <button class="btn sub" id="toBoard1" type="button">ランキング</button>
         </div>
-        <p class="who"><button class="link" id="rename" type="button">名前を変える</button></p>
       </div>
     </section>
 
@@ -704,7 +703,6 @@ $('nameForm').addEventListener('submit',e=>{
   if(!n){$('nameErr').textContent='なまえを1文字以上入れてね';$('nameIn').focus();return}
   player=n;store.set('xmasPlayerName',n);$('nameErr').textContent='';$('who').textContent=n;$('nameIn').blur();show('title');
 });
-$('rename').addEventListener('click',()=>nameScreen(true));
 
 function start(){
   if(!muted)audio();
@@ -756,7 +754,7 @@ addEventListener('keyup',e=>{if(e.key===' '||e.key==='ArrowUp'){inp.key=false;sy
 addEventListener('blur',()=>{inp.ptr.clear();inp.key=false;sync()});
 
 $('go').addEventListener('click',start);
-$('again').addEventListener('click',()=>{S.mode='idle';show('title')});
+$('again').addEventListener('click',start);
 $('toBoard1').addEventListener('click',()=>openBoard('title'));
 $('toBoard2').addEventListener('click',()=>openBoard('over'));
 $('back').addEventListener('click',()=>show(backTo));

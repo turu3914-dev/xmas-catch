@@ -132,7 +132,7 @@ canvas{image-rendering:pixelated}
           <button class="btn" id="go" type="button">スタート<small>START</small></button>
           <button class="btn sub" id="toBoard1" type="button">ランキング</button>
         </div>
-        <p class="who">PLAYER <b id="who"></b> <button class="link" id="rename" type="button">なまえを変える</button></p>
+        <p class="who">PLAYER <b id="who"></b></p>
       </div>
     </section>
 
@@ -428,7 +428,6 @@ $('nameForm').addEventListener('submit',e=>{
   if(!n){$('nameErr').textContent='なまえを1文字以上入れてね';$('nameIn').focus();return}
   player=n;store.set('xmasCatchName',n);$('nameErr').textContent='';$('who').textContent=n;$('nameIn').blur();show('title');
 });
-$('rename').addEventListener('click',()=>{$('nameIn').value=player;show('name',false);$('nameIn').focus()});
 
 function start(){
   if(!muted)audio();
